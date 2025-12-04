@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Geográfico - INFONAVIT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #FFFFFF;
+            padding: 20px;
+        }
+        .container { max-width: 1600px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #1a1a1a 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { margin-bottom: 10px; font-size: 32px; }
+        .subtitle { font-size: 16px; line-height: 1.8; opacity: 0.95; }
+        .narrative {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #1a1a1a;
+        }
+        .narrative h2 { color: #1a1a1a; margin-bottom: 15px; font-size: 24px; }
+        .narrative p, .narrative ol { color: #495057; font-size: 15px; line-height: 1.6; }
+        .narrative ol { margin-left: 25px; }
+        .narrative li { margin-bottom: 10px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            border-top: 4px solid #1a1a1a;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .stat-value { font-size: 36px; font-weight: bold; color: #1a1a1a; margin-bottom: 8px; }
+        .stat-label { font-size: 14px; color: #7f8c8d; font-weight: 500; }
+        .stat-card.red { border-top-color: #E74C3C; }
+        .stat-card.green { border-top-color: #2E7D32; }
+        .stat-card.yellow { border-top-color: #F9A825; }
+        .stat-card.blue { border-top-color: #1976D2; }
+        .map-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .map-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #1a1a1a;
+        }
+        .map-description { color: #7f8c8d; font-size: 14px; margin-bottom: 15px; line-height: 1.6; }
+        iframe { width: 100%; height: 650px; border: none; border-radius: 8px; }
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .legend-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            border-left: 3px solid #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ Dashboard Geográfico - Cooperación Social INFONAVIT</h1>
+            <p class="subtitle">
+                Análisis Integral | ENIGH 2024 | K-Medoids + Random Forest<br/>
+                <strong>3 Mapas 100% Interactivos</strong> - Narrativa: Viabilidad → Necesidad → Mercado
+            </p>
+        </div>
+        
+        <div class="narrative">
+            <h2>📖 Narrativa del Análisis: De la Oportunidad a la Acción</h2>
+            <p><strong>Este dashboard cuenta una historia en 3 capítulos:</strong></p>
+            <ol>
+                <li><strong>¿Dónde hay disposición?</strong> → Alta Cooperación (viabilidad)</li>
+                <li><strong>¿Dónde está la necesidad?</strong> → Vulnerabilidad (P40)</li>
+                <li><strong>¿Cuántos candidatos ideales hay?</strong> → Mercado de Candidatos (volumen)</li>
+            </ol>
+            <p style="margin-top: 15px;"><strong>💡 Enfoque estratégico:</strong> Identificamos hogares vulnerables con alta cooperación y dimensionamos recursos para atenderlos.</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-value">28,403</div>
+                <div class="stat-label">Hogares Analizados</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-value">45.6%</div>
+                <div class="stat-label">Alta Cooperación</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-value">41.4%</div>
+                <div class="stat-label">Vulnerables (P40)</div>
+            </div>
+            <div class="stat-card yellow">
+                <div class="stat-value">25.8%</div>
+                <div class="stat-label">Candidatos Ideales</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-value">3,190,077</div>
+                <div class="stat-label">Mercado Candidatos</div>
+            </div>
+        </div>
+        
+        <div class="map-section">
+            <div class="map-title">🤝 Mapa 1: Alta Cooperación por Estado</div>
+            <div class="map-description">
+                <strong>Viabilidad:</strong> ¿Dónde hay mayor disposición cooperativa?
+                <div class="legend-box">
+                    🟢 <strong>Verde:</strong> Mayor cooperación (mayor viabilidad)<br/>
+                    🔴 <strong>Rojo:</strong> Menor cooperación<br/>
+                    💡 <strong>Uso:</strong> Identificar estados con mayor potencial cooperativo
+                </div>
+            </div>
+            <iframe src="mapa_01_alta_cooperacion.html"></iframe>
+        </div>
+        
+        <div class="map-section">
+            <div class="map-title">⚠️ Mapa 2: Vulnerabilidad por Estado (P40)</div>
+            <div class="map-description">
+                <strong>Necesidad:</strong> ¿Dónde está la mayor urgencia social?
+                <div class="legend-box">
+                    🔴 <strong>Rojo oscuro:</strong> Mayor vulnerabilidad (mayor necesidad)<br/>
+                    ⚪ <strong>Blanco/Rojo claro:</strong> Menor vulnerabilidad<br/>
+                    💡 <strong>Uso:</strong> Identificar estados con población más vulnerable
+                </div>
+            </div>
+            <iframe src="mapa_02_vulnerabilidad_p40.html"></iframe>
+        </div>
+        
+        <div class="map-section">
+            <div class="map-title">💰 Mapa 3: Mercado de Candidatos Ideales</div>
+            <div class="map-description">
+                <strong>Dimensionamiento:</strong> ¿Cuántos hogares candidatos ideales hay en cada estado?
+                <div class="legend-box">
+                    🟢 <strong>Verde oscuro:</strong> Mayor mercado de candidatos (hogares)<br/>
+                    🟡 <strong>Amarillo:</strong> Menor mercado de candidatos<br/>
+                    💡 <strong>Uso:</strong> Dimensionar recursos operativos para atender vulnerables con alta cooperación<br/>
+                    📊 <strong>Perfil:</strong> Vulnerables (P40) + Alta cooperación predicha
+                </div>
+            </div>
+            <iframe src="mapa_03_mercado_candidatos_ideales.html"></iframe>
+        </div>
+        
+        <div class="footer">
+            <strong>Fuente:</strong> ENIGH 2024<br/>
+            <strong>Metodología:</strong> K-Medoids (PAM) + Random Forest (AUC: 0.843)<br/>
+            <strong>3 Mapas Interactivos:</strong> Cooperación | Vulnerabilidad | Mercado Candidatos<br/>
+            © 2024 INFONAVIT | Pase el cursor sobre los estados para ver detalles<br/>
+            <br/>
+            <strong>Elaborado por:</strong><br/>
+            Alexa Jiménez Archundia | Alessandra Patrizia Salyano Cruz | Luis Carlos Ortiz Rojas | José Cervantes Sandoval
+        </div>
+    </div>
+</body>
+</html>
